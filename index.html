@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workbook 6.1: ECG AI Interpretation - Module 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #2C5F7D;
+            --light-blue: #52B5E5;
+            --success-green: #2C5F2D;
+            --warning-yellow: #FFC107;
+            --page-bg: #F8F9FA;
+            --text-dark: #212529;
+        }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: var(--text-dark); background: var(--page-bg); }
+        .header { background: linear-gradient(135deg, var(--light-blue) 0%, var(--primary-blue) 100%); color: white; padding: 40px 20px; text-align: center; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .info-section { background: white; padding: 30px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .section-title { font-size: 2rem; color: var(--primary-blue); margin-bottom: 20px; border-bottom: 3px solid var(--light-blue); padding-bottom: 10px; }
+        .objective-list { list-style: none; margin: 20px 0; }
+        .objective-list li { padding: 12px; margin: 10px 0; background: var(--page-bg); border-left: 4px solid var(--success-green); padding-left: 20px; }
+        .exercise-box { background: white; padding: 30px; border-radius: 12px; margin: 30px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-left: 5px solid var(--primary-blue); }
+        .exercise-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .exercise-number { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue); }
+        .difficulty-badge { padding: 6px 15px; border-radius: 15px; font-size: 0.85rem; font-weight: 600; }
+        .diff-beginner { background: #C8E6C9; color: var(--success-green); }
+        .diff-intermediate { background: #FFF9C4; color: #F57F17; }
+        .diff-advanced { background: #FFCDD2; color: #C62828; }
+        .question { font-size: 1.1rem; font-weight: 600; margin: 15px 0; color: var(--text-dark); }
+        .case-scenario { background: #E3F2FD; padding: 20px; border-radius: 8px; margin: 15px 0; border-left: 4px solid var(--light-blue); }
+        .answer-space { background: white; border: 2px solid #DDD; border-radius: 8px; padding: 15px; margin: 15px 0; min-height: 100px; }
+        .answer-space textarea { width: 100%; min-height: 80px; border: none; font-family: Arial, sans-serif; font-size: 1rem; resize: vertical; }
+        .multiple-choice { margin: 15px 0; }
+        .choice { display: block; padding: 12px; margin: 8px 0; background: var(--page-bg); border-radius: 6px; cursor: pointer; }
+        .choice input[type="radio"] { margin-right: 10px; }
+        .data-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .data-table th, .data-table td { padding: 12px; text-align: left; border: 1px solid #DDD; }
+        .data-table th { background: var(--primary-blue); color: white; }
+        .tips-box { background: #FFF9E6; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid var(--warning-yellow); }
+        .alert-box { background: #FFEBEE; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #C62828; }
+        .footer { background: var(--primary-blue); color: white; padding: 30px 20px; text-align: center; margin-top: 60px; }
+        .btn { display: inline-block; padding: 12px 30px; background: var(--primary-blue); color: white; text-decoration: none; border-radius: 8px; margin: 10px 5px; font-weight: 600; }
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="header no-print">
+        <h1>⚡ Workbook 6.1: ECG AI Interpretation</h1>
+        <p>Pattern Recognition & Prediction</p>
+        <p style="font-size: 0.95rem; margin-top: 10px;">Module 2: Clinical Applications | Week 6</p>
+    </div>
+
+    <div class="container">
+        <div class="info-section">
+            <h2 class="section-title">Learning Objectives</h2>
+            <ul class="objective-list">
+                <li>Interpret AI-detected hyperkalemia patterns on ECG</li>
+                <li>Recognize AI-predicted left ventricular dysfunction from ECG</li>
+                <li>Evaluate AI atrial fibrillation screening algorithms</li>
+                <li>Identify hidden ECG patterns detected by deep learning</li>
+                <li>Validate AI interpretations with clinical context</li>
+            </ul>
+        </div>
+
+        <!-- EXERCISE 1 -->
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <span class="exercise-number">Exercise 1</span>
+                <span class="difficulty-badge diff-intermediate">Intermediate</span>
+            </div>
+            <h3>AI-Detected Hyperkalemia</h3>
+            
+            <div class="case-scenario">
+                <strong>Case Scenario:</strong><br>
+                68-year-old male with CKD Stage 4 presents to ED with weakness. AI-ECG analysis:
+                <ul style="margin-top: 10px;">
+                    <li>AI Alert: "High probability hyperkalemia detected"</li>
+                    <li>Confidence Score: 92%</li>
+                    <li>Predicted K+ range: 5.8-6.5 mEq/L</li>
+                    <li>Key features: Peaked T-waves, prolonged PR, widened QRS</li>
+                </ul>
+                Lab results (15 minutes later): K+ = 6.3 mEq/L
+            </div>
+
+            <div class="question">
+                Question 1.1: What ECG features does AI use to detect hyperkalemia?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="List and describe the ECG changes associated with hyperkalemia..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 1.2: The AI prediction (5.8-6.5 mEq/L) matches the actual K+ (6.3). What is the clinical value of this early alert?
+            </div>
+            <div class="multiple-choice">
+                <label class="choice">
+                    <input type="radio" name="q1_2" value="a">
+                    A) Allows earlier treatment initiation
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q1_2" value="b">
+                    B) No value - should wait for lab results
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q1_2" value="c">
+                    C) Can help triage high-risk patients
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q1_2" value="d">
+                    D) Both A and C
+                </label>
+            </div>
+
+            <div class="question">
+                Question 1.3: What immediate treatments would you initiate based on the AI alert while awaiting lab confirmation?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="List emergency treatments for severe hyperkalemia..."></textarea>
+            </div>
+
+            <div class="alert-box">
+                <strong>⚠️ Clinical Alert:</strong> Life-threatening hyperkalemia (K+ >6.5) requires immediate treatment. Don't wait for lab confirmation if ECG shows severe changes (sine wave, absent P-waves, severe QRS widening).
+            </div>
+        </div>
+
+        <!-- EXERCISE 2 -->
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <span class="exercise-number">Exercise 2</span>
+                <span class="difficulty-badge diff-advanced">Advanced</span>
+            </div>
+            <h3>AI Prediction of LV Dysfunction</h3>
+            
+            <div class="case-scenario">
+                <strong>Case Scenario:</strong><br>
+                58-year-old asymptomatic male, routine pre-operative ECG.
+                <table class="data-table" style="margin-top: 15px;">
+                    <tr>
+                        <th>AI Analysis</th>
+                        <th>Result</th>
+                    </tr>
+                    <tr>
+                        <td>Normal ECG interpretation (traditional)</td>
+                        <td>Sinus rhythm, normal intervals</td>
+                    </tr>
+                    <tr>
+                        <td>AI Deep Learning Analysis</td>
+                        <td>"LV dysfunction predicted"</td>
+                    </tr>
+                    <tr>
+                        <td>Probability EF <35%</td>
+                        <td>88%</td>
+                    </tr>
+                    <tr>
+                        <td>Recommended Action</td>
+                        <td>"Echocardiography indicated"</td>
+                    </tr>
+                </table>
+                Subsequent echo: LVEF 28%, dilated LV, no regional wall motion abnormalities
+            </div>
+
+            <div class="question">
+                Question 2.1: How can AI detect LV dysfunction from a "normal-appearing" ECG?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Discuss deep learning pattern recognition, subtle features, QRS morphology..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 2.2: What is the clinical significance of detecting asymptomatic LV dysfunction?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Consider early intervention, HF prevention, guideline-directed therapy..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 2.3: Should you order an echo based on AI prediction alone (88% probability)?
+            </div>
+            <div class="multiple-choice">
+                <label class="choice">
+                    <input type="radio" name="q2_3" value="a">
+                    A) Yes - high probability warrants investigation
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q2_3" value="b">
+                    B) No - wait for symptoms to develop
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q2_3" value="c">
+                    C) Consider clinical context and risk factors first
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q2_3" value="d">
+                    D) Order BNP first
+                </label>
+            </div>
+
+            <div class="question">
+                Question 2.4: The echo confirms EF 28%. Outline your management plan for this newly diagnosed HFrEF patient.
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Include GDMT, lifestyle modifications, device therapy consideration, monitoring..."></textarea>
+            </div>
+
+            <div class="tips-box">
+                <strong>💡 Research Insight:</strong> AI-ECG can detect low EF with AUC >0.90 in validation studies. Mayo Clinic's AI-ECG has been validated across >500,000 patients for LV dysfunction detection.
+            </div>
+        </div>
+
+        <!-- EXERCISE 3 -->
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <span class="exercise-number">Exercise 3</span>
+                <span class="difficulty-badge diff-beginner">Beginner</span>
+            </div>
+            <h3>AF Screening Algorithm</h3>
+            
+            <div class="case-scenario">
+                <strong>Case Scenario:</strong><br>
+                72-year-old female post-stroke with negative initial AF workup. AI screening ECG analysis:
+                <ul style="margin-top: 10px;">
+                    <li>Current rhythm: Normal sinus rhythm</li>
+                    <li>AI analysis: "AF pattern signatures detected"</li>
+                    <li>Probability of paroxysmal AF: 76%</li>
+                    <li>Recommendation: "Extended monitoring indicated"</li>
+                </ul>
+            </div>
+
+            <div class="question">
+                Question 3.1: What ECG features suggest paroxysmal AF even during sinus rhythm?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Discuss P-wave morphology, irregularity, atrial abnormalities..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 3.2: The AI recommends extended monitoring. Which option is most appropriate?
+            </div>
+            <div class="multiple-choice">
+                <label class="choice">
+                    <input type="radio" name="q3_2" value="a">
+                    A) Repeat 12-lead ECG in 1 week
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q3_2" value="b">
+                    B) 24-hour Holter monitor
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q3_2" value="c">
+                    C) 30-day event monitor or patch
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q3_2" value="d">
+                    D) Implantable loop recorder
+                </label>
+            </div>
+
+            <div class="question">
+                Question 3.3: Why is detecting paroxysmal AF important in post-stroke patients?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Discuss stroke mechanism, anticoagulation decisions, risk reduction..."></textarea>
+            </div>
+        </div>
+
+        <!-- EXERCISE 4 -->
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <span class="exercise-number">Exercise 4</span>
+                <span class="difficulty-badge diff-advanced">Advanced</span>
+            </div>
+            <h3>Hidden Pattern Recognition</h3>
+            
+            <div class="case-scenario">
+                <strong>Case Scenario:</strong><br>
+                45-year-old marathon runner with palpitations. Standard ECG interpretation: "Normal sinus rhythm."
+                <br><br>
+                AI Deep Learning Analysis identifies:
+                <ul style="margin-top: 10px;">
+                    <li>Subtle repolarization abnormalities</li>
+                    <li>Pattern consistent with HCM probability: 68%</li>
+                    <li>Brugada pattern risk score: Low</li>
+                    <li>Long QT syndrome probability: 12%</li>
+                </ul>
+                Family history reveals: Brother died suddenly at age 38 during exercise.
+            </div>
+
+            <div class="question">
+                Question 4.1: What ECG features might AI detect in HCM that human readers miss?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Discuss subtle Q-waves, T-wave inversions, voltage criteria, strain patterns..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 4.2: Given the AI finding (68% HCM probability) and family history, what is your diagnostic approach?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Include imaging, genetic testing, family screening strategy..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 4.3: Compare AI sensitivity to human expert interpretation for HCM detection:
+            </div>
+            <div class="multiple-choice">
+                <label class="choice">
+                    <input type="radio" name="q4_3" value="a">
+                    A) AI is always more sensitive
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q4_3" value="b">
+                    B) Human experts are always better
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q4_3" value="c">
+                    C) AI can detect subtle patterns humans miss
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q4_3" value="d">
+                    D) Both AI and human review are complementary
+                </label>
+            </div>
+
+            <div class="question">
+                Question 4.4: The athlete asks about continuing competitive sports. How do you counsel him?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Discuss risk stratification, pending workup, guideline recommendations..."></textarea>
+            </div>
+
+            <div class="alert-box">
+                <strong>⚠️ Important:</strong> AI should augment, not replace, clinical judgment. Always consider pretest probability, family history, and clinical context when interpreting AI predictions.
+            </div>
+        </div>
+
+        <!-- EXERCISE 5 -->
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <span class="exercise-number">Exercise 5</span>
+                <span class="difficulty-badge diff-intermediate">Intermediate</span>
+            </div>
+            <h3>AI Interpretation Validation</h3>
+            
+            <div class="case-scenario">
+                <strong>Comparative Analysis:</strong><br>
+                Review three ECGs with both human and AI interpretations:
+                
+                <table class="data-table" style="margin-top: 15px;">
+                    <tr>
+                        <th>ECG</th>
+                        <th>AI Interpretation</th>
+                        <th>Human Expert</th>
+                        <th>Confidence</th>
+                    </tr>
+                    <tr>
+                        <td>Case A</td>
+                        <td>Acute anterior STEMI</td>
+                        <td>Acute anterior STEMI</td>
+                        <td>97%</td>
+                    </tr>
+                    <tr>
+                        <td>Case B</td>
+                        <td>LVH with strain</td>
+                        <td>Normal variant</td>
+                        <td>82%</td>
+                    </tr>
+                    <tr>
+                        <td>Case C</td>
+                        <td>Atrial flutter</td>
+                        <td>Sinus tachycardia</td>
+                        <td>91%</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="question">
+                Question 5.1: For Case A (agreement), should you proceed with cath lab activation based on AI alone?
+            </div>
+            <div class="multiple-choice">
+                <label class="choice">
+                    <input type="radio" name="q5_1" value="a">
+                    A) Yes - 97% confidence is sufficient
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q5_1" value="b">
+                    B) No - always requires expert confirmation
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q5_1" value="c">
+                    C) Depends on clinical presentation
+                </label>
+                <label class="choice">
+                    <input type="radio" name="q5_1" value="d">
+                    D) Use AI to expedite expert review
+                </label>
+            </div>
+
+            <div class="question">
+                Question 5.2: Cases B and C show disagreement. How do you handle discordant AI-human interpretations?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Discuss validation approach, additional review, clinical correlation..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 5.3: What factors might cause AI-human interpretation discordance?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Consider ECG quality, artifact, training data limitations, edge cases..."></textarea>
+            </div>
+
+            <div class="tips-box">
+                <strong>💡 Best Practice:</strong> AI should be used as a "second reader" or screening tool, not as a replacement for expert interpretation, especially for high-stakes decisions like emergency revascularization.
+            </div>
+        </div>
+
+        <!-- COMPREHENSIVE CASE -->
+        <div class="exercise-box" style="border-left-color: var(--success-green);">
+            <div class="exercise-header">
+                <span class="exercise-number">Comprehensive Case Study</span>
+                <span class="difficulty-badge diff-advanced">Advanced</span>
+            </div>
+            <h3>AI-ECG in Emergency Department Workflow</h3>
+            
+            <div class="case-scenario">
+                <strong>ED Scenario:</strong><br>
+                You're implementing an AI-ECG system in a busy ED (80,000 visits/year).
+                
+                <p style="margin-top: 15px;"><strong>System Specifications:</strong></p>
+                <ul style="margin-top: 10px;">
+                    <li>Sensitivity for STEMI: 95%</li>
+                    <li>Specificity for STEMI: 91%</li>
+                    <li>Analysis time: <10 seconds</li>
+                    <li>Alerts for: STEMI, hyperkalemia, LV dysfunction, AF, long QT</li>
+                </ul>
+
+                <p style="margin-top: 15px;"><strong>Performance Data (First 3 months):</strong></p>
+                <table class="data-table" style="margin-top: 10px;">
+                    <tr>
+                        <th>Metric</th>
+                        <th>Before AI</th>
+                        <th>With AI</th>
+                    </tr>
+                    <tr>
+                        <td>Door-to-balloon time</td>
+                        <td>78 minutes</td>
+                        <td>62 minutes</td>
+                    </tr>
+                    <tr>
+                        <td>STEMI false activations</td>
+                        <td>12%</td>
+                        <td>18%</td>
+                    </tr>
+                    <tr>
+                        <td>Hyperkalemia early treatment</td>
+                        <td>45%</td>
+                        <td>82%</td>
+                    </tr>
+                    <tr>
+                        <td>ED provider satisfaction</td>
+                        <td>N/A</td>
+                        <td>7.8/10</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="question">
+                Question 6.1: Analyze the impact of AI-ECG on door-to-balloon time. What factors contributed to improvement?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Discuss alert systems, workflow integration, earlier recognition..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 6.2: False STEMI activations increased from 12% to 18%. Is this acceptable? How would you address it?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Consider trade-offs, validation process, clinical correlation, cost-benefit..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 6.3: Design a workflow algorithm for handling AI-ECG alerts in your ED.
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Create step-by-step protocol: Alert → Verification → Action → Documentation..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 6.4: What quality metrics should you monitor for your AI-ECG implementation?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="List clinical outcomes, operational metrics, user satisfaction, safety indicators..."></textarea>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2 class="section-title">Self-Assessment Checklist</h2>
+            <p>Before completing this workbook, ensure you can:</p>
+            <ul class="objective-list">
+                <li>✓ Recognize AI-detected hyperkalemia patterns and initiate appropriate treatment</li>
+                <li>✓ Understand AI prediction of LV dysfunction from ECG</li>
+                <li>✓ Interpret AI AF screening results appropriately</li>
+                <li>✓ Identify when AI detects patterns missed by human review</li>
+                <li>✓ Validate AI interpretations with clinical context</li>
+                <li>✓ Integrate AI-ECG into clinical workflow effectively</li>
+            </ul>
+        </div>
+
+        <div class="no-print" style="text-align: center; margin: 40px 0;">
+            <a href="javascript:window.print()" class="btn">🖨️ Print Workbook</a>
+            <a href="index.html" class="btn">← Back to Workbooks</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h3>Workbook 6.1: ECG AI Interpretation</h3>
+        <p style="margin-top: 10px;">Module 2: Clinical Applications | Week 6</p>
+        <p style="margin-top: 15px;">📧 support@cardioailive.com | 📱 +1 (614) 967-8728</p>
+        <p style="margin-top: 30px; opacity: 0.7;">© 2024 Cardio AI Global Leadership Program</p>
+    </div>
+</body>
+</html>
